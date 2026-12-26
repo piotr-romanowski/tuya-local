@@ -1,0 +1,143 @@
+name: Sauna
+products:
+  - id: dllaf2ukxromtpoj
+    model: Infrared Sauna
+entities:
+  - entity: climate
+    translation_only_key: heater
+    icon: "mdi:hot-tub"
+    dps:
+      - id: 110
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: true
+            value: heat
+          - dps_val: false
+            value: "off"
+      - id: 104
+        type: integer
+        name: temperature
+        optional: true
+        range:
+          min: 30
+          max: 65
+        mapping:
+          - constraint: temperature_unit
+            conditions:
+              - dps_val: true
+                value_redirect: temp_set_f
+                range:
+                  min: 86
+                  max: 150
+      - id: 106
+        type: integer
+        name: current_temperature
+        optional: true
+        mapping:
+          - constraint: temperature_unit
+            conditions:
+              - dps_val: true
+                value_redirect: temp_current_f
+      - id: 107
+        type: integer
+        name: temp_set_f
+        optional: true
+        hidden: true
+        range:
+          min: 86
+          max: 150
+      - id: 108
+        type: integer
+        name: temp_current_f
+        optional: true
+        hidden: true
+      - id: 109
+        type: boolean
+        name: temperature_unit
+        mapping:
+          - dps_val: true
+            value: F
+          - dps_val: false
+            value: C
+  - entity: switch
+    name: Power
+    icon: "mdi:power"
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: light
+    name: Top light
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+  - entity: light
+    translation_key: color_light
+    icon: "mdi:led-strip-variant"
+    dps:
+      - id: 103
+        type: string
+        name: effect
+        mapping:
+          - dps_val: "Off"
+            value: "off"
+          - dps_val: Scroll
+            value: Scroll
+          - dps_val: White
+            value: White
+            default: true
+      - id: 103
+        type: string
+        name: named_color
+        mapping:
+          - dps_val: White
+            value: white
+          - dps_val: Red
+            value: red
+          - dps_val: Orange
+            value: orange
+          - dps_val: Yellow
+            value: yellow
+          - dps_val: Green
+            value: green
+          - dps_val: Cyan
+            value: cyan
+          - dps_val: Blue
+            value: blue
+          # HA "purple" has the same hue as magenta, so use a distinct one
+          - dps_val: Purple
+            value: blueviolet
+          - dps_val: Magenta
+            value: magenta
+          # Not colors, but need a valid color name when they are active
+          - dps_val: Scroll
+            value: white
+            hidden: true
+          - dps_val: "Off"
+            value: black
+            hidden: true
+  - entity: number
+    translation_key: timer
+    category: config
+    dps:
+      - id: 105
+        type: integer
+        name: value
+        unit: min
+        range:
+          min: 1
+          max: 60
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 109
+        type: boolean
+        name: option
+        mapping:
+          - dps_val: false
+            value: celsius
+          - dps_val: true
+            value: fahrenheit
