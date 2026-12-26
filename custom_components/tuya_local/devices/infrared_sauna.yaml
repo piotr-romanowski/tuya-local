@@ -80,14 +80,36 @@ entities:
       - id: 103
         type: string
         name: effect
+        # The last color is still reported while the cabin is off, so the
+        # power is needed to know whether the light is really on.
         mapping:
           - dps_val: "Off"
             value: "off"
           - dps_val: Scroll
             value: Scroll
+            constraint: power
+            conditions:
+              - dps_val: false
+                value: "off"
+                hidden: true
           - dps_val: White
             value: White
             default: true
+            constraint: power
+            conditions:
+              - dps_val: false
+                value: "off"
+                hidden: true
+          - constraint: power
+            hidden: true
+            conditions:
+              - dps_val: false
+                value: "off"
+                hidden: true
+      - id: 101
+        type: boolean
+        name: power
+        hidden: true
       - id: 103
         type: string
         name: named_color
